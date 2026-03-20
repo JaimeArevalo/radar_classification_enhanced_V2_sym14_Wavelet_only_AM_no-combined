@@ -1,0 +1,188 @@
+{
+    "accuracy": 0.8012058734893799,
+    "loss": 0.4174579381942749,
+    "confusion_matrix": [
+        [
+            3408,
+            0,
+            340,
+            10,
+            2,
+            91,
+            0,
+            0,
+            0
+        ],
+        [
+            3299,
+            0,
+            420,
+            16,
+            9,
+            107,
+            0,
+            0,
+            0
+        ],
+        [
+            1798,
+            0,
+            1703,
+            33,
+            18,
+            300,
+            0,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            8,
+            3827,
+            10,
+            6,
+            0,
+            0,
+            1
+        ],
+        [
+            0,
+            0,
+            0,
+            0,
+            3801,
+            51,
+            0,
+            0,
+            0
+        ],
+        [
+            136,
+            0,
+            18,
+            24,
+            172,
+            3499,
+            0,
+            2,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3837,
+            0,
+            15
+        ],
+        [
+            0,
+            0,
+            0,
+            4,
+            0,
+            1,
+            0,
+            3847,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3851
+        ]
+    ],
+    "classification_report": {
+        "AM-DSB_AM radio": {
+            "precision": 0.3943987964355977,
+            "recall": 0.8849649441703453,
+            "f1-score": 0.5456292026897214,
+            "support": 3851.0
+        },
+        "AM-SSB_AM radio": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3851.0
+        },
+        "ASK_short-range": {
+            "precision": 0.6842105263157895,
+            "recall": 0.4421079958463136,
+            "f1-score": 0.5371392524838353,
+            "support": 3852.0
+        },
+        "BPSK_SATCOM": {
+            "precision": 0.9777721001532959,
+            "recall": 0.9935098650051921,
+            "f1-score": 0.985578161215555,
+            "support": 3852.0
+        },
+        "FMCW_Radar Altimeter": {
+            "precision": 0.94740777666999,
+            "recall": 0.9867601246105919,
+            "f1-score": 0.9666836215666328,
+            "support": 3852.0
+        },
+        "PULSED_Air-Ground-MTI": {
+            "precision": 0.8628853267570901,
+            "recall": 0.908595170085692,
+            "f1-score": 0.8851505185934733,
+            "support": 3851.0
+        },
+        "PULSED_Airborne-detection": {
+            "precision": 1.0,
+            "recall": 0.9961059190031153,
+            "f1-score": 0.9980491611392899,
+            "support": 3852.0
+        },
+        "PULSED_Airborne-range": {
+            "precision": 0.9994803845154585,
+            "recall": 0.9987019730010385,
+            "f1-score": 0.9990910271393325,
+            "support": 3852.0
+        },
+        "PULSED_Ground mapping": {
+            "precision": 0.9958624256529609,
+            "recall": 1.0,
+            "f1-score": 0.9979269240735942,
+            "support": 3851.0
+        },
+        "accuracy": 0.8012058619893838,
+        "macro avg": {
+            "precision": 0.7624463707222424,
+            "recall": 0.8011939990802542,
+            "f1-score": 0.7683608743223815,
+            "support": 34664.0
+        },
+        "weighted avg": {
+            "precision": 0.7624693524593197,
+            "recall": 0.8012058619893838,
+            "f1-score": 0.7683794739315419,
+            "support": 34664.0
+        }
+    },
+    "history": "<keras.src.callbacks.history.History object at 0x15a46c2e0>",
+    "execution_time": 107.44736385345459,
+    "model_path": "results/models/final_model.h5",
+    "class_names": [
+        "AM-DSB_AM radio",
+        "AM-SSB_AM radio",
+        "ASK_short-range",
+        "BPSK_SATCOM",
+        "FMCW_Radar Altimeter",
+        "PULSED_Air-Ground-MTI",
+        "PULSED_Airborne-detection",
+        "PULSED_Airborne-range",
+        "PULSED_Ground mapping"
+    ]
+}

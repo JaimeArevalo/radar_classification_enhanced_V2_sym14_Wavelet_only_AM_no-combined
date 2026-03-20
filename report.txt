@@ -1,0 +1,107 @@
+REPORTE DE IMPLEMENTACIÓN Y RESULTADOS
+Proyecto: Clasificación de Señales de Radar usando Symlet 14 Wavelet
+Fecha: 25 de mayo de 2025
+
+1. MODIFICACIONES IMPLEMENTADAS
+--------------------------------
+1.1 Cambios en el Procesamiento de Señales
+- Se modificó el método _process_signal en data_loader.py
+- Se eliminó el procesamiento de espectrograma y FFT
+- Se mantiene únicamente la transformada de Symlet 14
+- Nivel de descomposición: 3
+- Características de salida: 335 (solo coeficientes wavelet)
+
+1.2 Modificaciones en la Arquitectura del Modelo
+- Reducción de la capa de entrada a 335 características
+- Primera capa densa: 128 neuronas
+- Segunda capa densa: 64 neuronas
+- Mantenimiento de BatchNormalization y Dropout
+- Total de parámetros: 52,617
+
+2. CONFIGURACIÓN DEL ENTRENAMIENTO
+--------------------------------
+2.1 Parámetros de Datos
+- Dataset: RadComOta2.45GHz.hdf5
+- Porcentaje de datos utilizados: 31.7%
+- Muestras por clase: 25,677
+- División de datos: 70% train, 15% val, 15% test
+
+2.2 Parámetros de Entrenamiento
+- Épocas: 30
+- Batch size: 64
+- Optimizador: Adam (learning rate: 0.0005)
+- Función de pérdida: sparse_categorical_crossentropy
+- Early stopping: activado (patience=15)
+- Class weights: activado con pesos específicos:
+  * AM-DSB: 4.0x
+  * AM-SSB: 3.5x
+  * ASK: 3.0x
+
+3. RESULTADOS
+--------------------------------
+3.1 Rendimiento General
+- Precisión en test: 80.12%
+- Pérdida final: 0.4174
+- Tiempo de entrenamiento: 107.45 segundos
+- Tiempo total de ejecución: 2826.89 segundos
+
+3.2 Rendimiento por Clase AM
+- AM-DSB:
+  * Precisión: 39.44%
+  * Recall: 88.50%
+- AM-SSB:
+  * Precisión: 0.00%
+  * Recall: 0.00%
+- ASK:
+  * Precisión: 68.42%
+  * Recall: 44.21%
+
+3.3 Distribución de Clases
+- AM-DSB_AM radio: 25,677 muestras
+- AM-SSB_AM radio: 25,677 muestras
+- ASK_short-range: 25,677 muestras
+- BPSK_SATCOM: 25,677 muestras
+- FMCW_Radar Altimeter: 25,677 muestras
+- PULSED_Air-Ground-MTI: 25,677 muestras
+- PULSED_Airborne-detection: 25,677 muestras
+- PULSED_Airborne-range: 25,677 muestras
+- PULSED_Ground mapping: 25,677 muestras
+
+4. ANÁLISIS DE CONVERGENCIA
+--------------------------------
+- Época 1: 45.08% accuracy
+- Época 5: 86.86% accuracy
+- Época 10: 90.98% accuracy
+- Época 20: 92.64% accuracy
+- Época 30: 93.42% accuracy
+
+5. CONCLUSIONES
+--------------------------------
+5.1 Efectividad de Symlet 14 Wavelet
+- La transformada de Symlet 14 muestra una capacidad moderada para capturar características discriminativas
+- El rendimiento es inferior al esperado, especialmente en la clasificación de señales AM
+- La separación de las señales AM en clases individuales ha revelado problemas de discriminación
+
+5.2 Ventajas de la Implementación
+- Arquitectura eficiente con 52,617 parámetros
+- Buen rendimiento en clases no-AM
+- Mantenimiento de la estabilidad durante el entrenamiento
+
+5.3 Áreas de Mejora
+- Problemas graves en la clasificación de AM-SSB (0% precisión y recall)
+- Baja precisión en AM-DSB (39.44%)
+- Recall moderado en ASK (44.21%)
+- Necesidad de mejorar la discriminación entre modulaciones AM
+
+6. RECOMENDACIONES FUTURAS
+--------------------------------
+1. Investigar la combinación de Symlet 14 con características selectas de FFT
+2. Experimentar con diferentes niveles de descomposición de Symlet 14
+3. Implementar técnicas de data augmentation específicas para las clases AM
+4. Explorar arquitecturas más profundas para mejorar la discriminación entre modulaciones AM
+5. Investigar la aplicación de técnicas de interpretabilidad para entender mejor las características de Symlet 14
+6. Comparar el rendimiento con otras familias de wavelets (Haar, Daubechies, Coiflets)
+7. Analizar la relación entre el número de coeficientes wavelet y la precisión de clasificación
+8. Considerar la implementación de técnicas de ensemble para mejorar la clasificación de señales AM
+9. Investigar la posibilidad de usar características adicionales específicas para cada tipo de modulación AM
+10. Evaluar el impacto de diferentes estrategias de regularización en la clasificación de señales AM 
